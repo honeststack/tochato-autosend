@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "Tochato Auto-Message",
+    "description": "Extension name shown in the browser and stores."
+  },
+  "extDescription": {
+    "message": "Insert and auto-send a preset message on Tochato. Personal quick-reply helper with an on/off switch.",
+    "description": "Store listing description."
+  },
+  "commandToggle": {
+    "message": "Toggle Tochato auto-send on/off",
+    "description": "Keyboard shortcut description."
+  },
+  "autoSend": { "message": "Auto-send" },
+  "messageBody": { "message": "Message" },
+  "messageHelp": { "message": "Sent once per conversation, after a countdown you can cancel." },
+  "messagesSummary": { "message": "Messages & rotation" },
+  "strategy": { "message": "Pick" },
+  "triggerShort": { "message": "Send when" },
+  "addMessage": { "message": "+ Add message" },
+  "insertAndSend": { "message": "Insert & send now" },
+  "viewLog": { "message": "View log" },
+  "clearLog": { "message": "Clear log" },
+  "settings": { "message": "Settings" },
+  "recheckSelectors": { "message": "Re-check selectors" },
+  "dismiss": { "message": "Dismiss" },
+  "notOnTarget": {
+    "message": "This tab is not a Tochato page. You can still edit your message; sending is disabled here."
+  },
+  "responsibleUse": {
+    "message": "For personal use — follow Tochato's rules and don't message people who don't want it."
+  },
+  "optionsTitle": { "message": "Tochato Auto-Message — Settings" },
+  "welcomeTitle": { "message": "Three steps to set this up" },
+  "welcome1": { "message": "Open the toolbar popup and type the message you want to send." },
+  "welcome2": {
+    "message": "Open a Tochato chat, then use Test selectors below to confirm the extension can see the chat box and the send button."
+  },
+  "welcome3": {
+    "message": "Flip Auto-send on in the popup. Nothing sends until you do — it ships off."
+  },
+  "general": { "message": "General" },
+  "trigger": { "message": "When should it send?" },
+  "timing": { "message": "Timing" },
+  "limits": { "message": "Limits" },
+  "sendBehavior": { "message": "Send behaviour" },
+  "selectors": { "message": "Selectors" },
+  "testSelectors": { "message": "Test on active tab" },
+  "targetSites": { "message": "Target sites" },
+  "data": { "message": "Data" },
+  "dataNote": {
+    "message": "Everything stays in this browser. The extension makes no network requests and stores no message content from anyone else — only its own actions."
+  },
+  "about": { "message": "About" },
+  "export": { "message": "Export settings" },
+  "import": { "message": "Import settings" },
+  "reset": { "message": "Reset to defaults" },
+  "save": { "message": "Save" }
+}

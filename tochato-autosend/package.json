@@ -1,0 +1,16 @@
+{
+  "name": "tochato-autosend",
+  "version": "1.0.0",
+  "description": "Insert and auto-send a preset message on Tochato. Personal quick-reply helper with an on/off switch.",
+  "private": true,
+  "scripts": {
+    "icons": "node tools/make-icons.js",
+    "build": "node tools/build.js",
+    "build:dev": "node tools/build.js --dev",
+    "zip:chrome": "node tools/build.js --zip chrome",
+    "zip:firefox": "node tools/build.js --zip firefox",
+    "mock": "node tools/serve-mock.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": { "node": ">=18" }
+}

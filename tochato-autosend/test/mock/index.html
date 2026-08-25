@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mock Chat — Tochato Auto-Message harness</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <strong id="partnerName">Stranger #1</strong>
+      <span class="muted" id="variantLabel"></span>
+    </div>
+    <div class="controls">
+      <label>Variant
+        <select id="variantSelect">
+          <option value="plain">plain textarea + button</option>
+          <option value="controlled">framework-controlled input</option>
+          <option value="editable">strict contenteditable editor</option>
+          <option value="iframe">chat inside an iframe</option>
+        </select>
+      </label>
+      <label title="Emulates a site where Enter sends and Shift+Enter inserts a newline">
+        <input type="checkbox" id="enterSends" checked> Enter sends
+      </label>
+      <label title="Hide the send button so the Enter fallback is exercised">
+        <input type="checkbox" id="hideButton"> No send button
+      </label>
+      <button id="nextBtn">Next stranger →</button>
+      <button id="inboundBtn">Receive a message</button>
+    </div>
+  </header>
+
+  <main id="chatPane">
+    <div id="messages" aria-live="polite"></div>
+    <div id="composerWrap"></div>
+  </main>
+
+  <aside>
+    <h2>Harness log</h2>
+    <div id="harnessLog"></div>
+    <p class="muted small">
+      This page exists to exercise the extension without the live site.
+      Everything the extension does — insertion strategy, send method, verification —
+      shows up in this log.
+    </p>
+  </aside>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

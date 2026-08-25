@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tochato Auto-Message — Settings</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { padding: 24px; }
+    main { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .welcome ol { margin: 8px 0 0; padding-left: 20px; }
+    .welcome li { margin: 4px 0; }
+    #testResult { white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; }
+    input[type="text"], input[type="number"] { width: 100%; }
+    input[type="number"] { max-width: 140px; }
+    .originRow { display: flex; gap: 6px; margin: 4px 0; }
+    .saveBar { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--border);
+               padding: 10px 0; display: flex; gap: 10px; align-items: center; }
+  </style>
+</head>
+<body>
+<main>
+
+  <div class="row between">
+    <h1 data-i18n="optionsTitle">Tochato Auto-Message — Settings</h1>
+    <span id="version" class="muted small"></span>
+  </div>
+
+  <section id="welcome" class="banner info welcome" hidden>
+    <strong data-i18n="welcomeTitle">Three steps to set this up</strong>
+    <ol class="small">
+      <li data-i18n="welcome1">Open the toolbar popup and type the message you want to send.</li>
+      <li data-i18n="welcome2">Open a Tochato chat, then use <em>Test selectors</em> below to confirm the extension can see the chat box and the send button.</li>
+      <li data-i18n="welcome3">Flip <em>Auto-send</em> on in the popup. Nothing sends until you do — it ships off.</li>
+    </ol>
+  </section>
+
+  <fieldset>
+    <legend data-i18n="general">General</legend>
+    <div class="field">
+      <label for="enableOnStartup">Stay enabled after browser restart</label>
+      <div><input type="checkbox" id="enableOnStartup"></div>
+      <div class="help">Off means auto-send resets to off every time the browser starts.</div>
+    </div>
+    <div class="field">
+      <label for="indicatorShow">Show the on-page badge</label>
+      <div><input type="checkbox" id="indicatorShow"></div>
+      <div class="help">The badge is also the cancel button during the countdown.</div>
+    </div>
+    <div class="field">
+      <label for="indicatorPosition">Badge position</label>
+      <select id="indicatorPosition">
+        <option value="bottom-right">Bottom right</option>
+        <option value="bottom-left">Bottom left</option>
+        <option value="top-right">Top right</option>
+        <option value="top-left">Top left</option>
+      </select>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-i18n="trigger">When should it send?</legend>
+    <div class="field">
+      <label for="triggerMode">Trigger</label>
+      <select id="triggerMode">
+        <option value="conversation">When a new conversation starts (recommended)</option>
+        <option value="focus">When I click into the chat box</option>
+        <option value="both">Both</option>
+      </select>
+      <div class="help">
+        "When I click into the chat box" fires the moment you click to type, which is
+        usually when you wanted to write something yourself. Prefer the first option
+        unless the site gives no usable new-conversation signal.
+      </div>
+    </div>
+    <div class="field">
+      <label for="armOnFocusOnlyWhenEmpty">Click trigger only when the box is empty</label>
+      <div><input type="checkbox" id="armOnFocusOnlyWhenEmpty"></div>
+    </div>
+    <div class="field">
+      <label for="requireInboundMessage">Only send after they have said something</label>
+      <div><input type="checkbox" id="requireInboundMessage"></div>
+      <div class="help">
+        Turns this from an opener into a quick reply. Needs the
+        "incoming message" selector below; without it, sending is skipped rather than guessed.
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-i18n="timing">Timing</legend>
+    <div class="field">
+      <label for="preSendDelayMs">Pre-send delay (ms)</label>
+      <input type="number" id="preSendDelayMs" min="0" max="10000" step="100">
+      <div class="help">The cancel window. 0 removes it entirely — the send fires immediately.</div>
+    </div>
+    <div class="field">
+      <label for="globalCooldownMs">Minimum gap between sends (ms)</label>
+      <input type="number" id="globalCooldownMs" min="3000" max="120000" step="500">
+    </div>
+    <div class="field">
+      <label for="detectDebounceMs">Detection debounce (ms)</label>
+      <input type="number" id="detectDebounceMs" min="0" max="2000" step="50">
+    </div>
+    <div class="field">
+      <label for="verifyTimeoutMs">Send verification timeout (ms)</label>
+      <input type="number" id="verifyTimeoutMs" min="250" max="10000" step="100">
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-i18n="limits">Limits</legend>
+    <div class="field">
+      <label for="dailyMaxSends">Maximum sends per day</label>
+      <input type="number" id="dailyMaxSends" min="1" max="200" step="1">
+      <div class="help">A hard stop. The minimum gap above limits the rate; this limits the total.</div>
+    </div>
+    <div class="field">
+      <label for="maxConsecutiveAutoSends">Automatic sends before a manual reset</label>
+      <input type="number" id="maxConsecutiveAutoSends" min="1" max="100" step="1">
+      <div class="help">After this many in a row with no manual send, auto-sending pauses until you send once yourself or toggle it off and on.</div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-i18n="sendBehavior">Send behaviour</legend>
+    <div class="field">
+      <label for="sendMethod">Send method</label>
+      <select id="sendMethod">
+        <option value="auto">Auto (button, then Enter)</option>
+        <option value="button">Button only</option>
+        <option value="enter">Enter key only</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="overwriteOnManual">Manual send may overwrite typed text</label>
+      <div><input type="checkbox" id="overwriteOnManual"></div>
+    </div>
+    <div class="field">
+      <label for="allowMainWorldFallback">Allow page-world insertion fallback</label>
+      <div><input type="checkbox" id="allowMainWorldFallback"></div>
+      <div class="help">Used only when the normal insertion is rejected by the site's editor.</div>
+    </div>
+    <div class="field">
+      <label for="autoDisableAfterErrors">Disable after N consecutive failures</label>
+      <input type="number" id="autoDisableAfterErrors" min="1" max="10" step="1">
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-i18n="selectors">Selectors</legend>
+    <p class="small muted" style="margin-top:0">
+      Leave blank to use the built-in heuristics. Fill these in once you have inspected the live chat page.
+    </p>
+    <div class="field">
+      <label for="selInput">Chat input</label>
+      <input type="text" id="selInput" placeholder="e.g. textarea[data-testid=&quot;composer&quot;]">
+    </div>
+    <div class="field">
+      <label for="selSendButton">Send button</label>
+      <input type="text" id="selSendButton" placeholder="e.g. button[aria-label=&quot;Send&quot;]">
+    </div>
+    <div class="field">
+      <label for="selInbound">Incoming message</label>
+      <input type="text" id="selInbound" placeholder="e.g. .message.incoming">
+    </div>
+    <div class="field">
+      <label for="conversationKeyStrategy">New-conversation signal</label>
+      <select id="conversationKeyStrategy">
+        <option value="url">URL / room id</option>
+        <option value="header">Partner or room title element</option>
+        <option value="system">"You are now chatting" system message</option>
+        <option value="node">New chat-box element (last resort)</option>
+        <option value="custom">Custom selector (below)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="selConversationKey">Conversation key selector</label>
+      <input type="text" id="selConversationKey" placeholder="used by header / custom strategies">
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button id="testBtn" data-i18n="testSelectors">Test on active tab</button>
+      <span class="small muted">Open a Tochato chat tab first. Matches flash outlined for 2.5s.</span>
+    </div>
+    <div id="testResult" class="log" style="margin-top:8px" hidden></div>
+  </fieldset>
+
+  <fieldset>
+    <legend data-i18n="targetSites">Target sites</legend>
+    <div id="originList"></div>
+    <button id="addOriginBtn" class="small" style="margin-top:6px">+ Add pattern</button>
+    <p class="small muted">
+      Match patterns such as <code>https://*.tochato.com/*</code>. The browser also
+      requires these origins in the extension's permissions; narrowing here further
+      restricts where the extension acts.
+    </p>
+  </fieldset>
+
+  <fieldset>
+    <legend data-i18n="data">Data</legend>
+    <div class="row">
+      <button id="exportBtn" data-i18n="export">Export settings</button>
+      <button id="importBtn" data-i18n="import">Import settings</button>
+      <button id="resetBtn" data-i18n="reset">Reset to defaults</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <p class="small muted" data-i18n="dataNote">
+      Everything stays in this browser. The extension makes no network requests and stores
+      no message content from anyone else — only its own actions.
+    </p>
+  </fieldset>
+
+  <fieldset>
+    <legend data-i18n="about">About</legend>
+    <p class="small muted" style="margin-top:0">
+      Personal quick-reply helper for one site. It sends at most once per conversation,
+      respects a minimum gap and a daily cap, and shows a countdown you can cancel.
+      You are responsible for following Tochato's terms and for not messaging people
+      who do not want it.
+    </p>
+    <p class="small"><a href="#" id="shortcutsLink">Change the keyboard shortcut</a></p>
+  </fieldset>
+
+  <div class="saveBar">
+    <button id="saveBtn" class="primary" data-i18n="save">Save</button>
+    <span id="saveStatus" class="small muted" role="status"></span>
+  </div>
+
+</main>
+
+<script src="lib/env.js"></script>
+<script src="lib/messaging.js"></script>
+<script src="lib/storage.js"></script>
+<script src="lib/selectors.js"></script>
+<script src="lib/i18n.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

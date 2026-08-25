@@ -1,0 +1,150 @@
+/* Shared styles for the popup and options page (design section 7).
+   Native controls wherever possible; light and dark both first-class. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-sunken: #f4f5f7;
+  --fg: #111827;
+  --fg-muted: #6b7280;
+  --border: #d8dbe0;
+  --accent: #4f46e5;
+  --accent-fg: #ffffff;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --err: #ef4444;
+  --radius: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181d;
+    --bg-sunken: #1f2229;
+    --fg: #e8eaed;
+    --fg-muted: #9aa0a6;
+    --border: #34383f;
+    --accent: #818cf8;
+    --accent-fg: #12141a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+h1, h2, h3 { margin: 0; font-weight: 600; }
+h1 { font-size: 14px; }
+h2 { font-size: 13px; }
+
+a { color: var(--accent); }
+
+button, select, input, textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+}
+
+button {
+  cursor: pointer;
+  background: var(--bg-sunken);
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+button.primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: transparent;
+  font-weight: 600;
+  padding: 8px 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+textarea { width: 100%; resize: vertical; min-height: 78px; }
+
+.muted { color: var(--fg-muted); }
+.small { font-size: 12px; }
+.row { display: flex; align-items: center; gap: 8px; }
+.between { justify-content: space-between; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--fg-muted); flex: 0 0 auto;
+}
+.dot[data-tone="on"] { background: var(--ok); }
+.dot[data-tone="warn"] { background: var(--warn); }
+.dot[data-tone="err"] { background: var(--err); }
+
+/* role=switch toggle (section 7.4) */
+.switch {
+  position: relative;
+  width: 44px; height: 25px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-sunken);
+  padding: 0;
+  flex: 0 0 auto;
+  transition: background 120ms ease;
+}
+.switch::after {
+  content: "";
+  position: absolute; top: 2px; left: 2px;
+  width: 19px; height: 19px;
+  border-radius: 50%;
+  background: var(--fg-muted);
+  transition: transform 120ms ease, background 120ms ease;
+}
+.switch[aria-checked="true"] { background: var(--accent); border-color: transparent; }
+.switch[aria-checked="true"]::after { transform: translateX(19px); background: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .switch, .switch::after { transition: none; }
+}
+
+.banner {
+  border: 1px solid var(--err);
+  background: color-mix(in srgb, var(--err) 12%, transparent);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+}
+.banner.info { border-color: var(--border); background: var(--bg-sunken); }
+
+.log {
+  max-height: 150px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+  padding: 6px;
+  font-size: 11.5px;
+}
+.log-row { display: flex; gap: 6px; padding: 2px 0; }
+.log-row time { color: var(--fg-muted); flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.log-row .state { font-weight: 600; flex: 0 0 auto; }
+.log-row .detail { color: var(--fg-muted); overflow-wrap: anywhere; }
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin: 0;
+}
+legend { padding: 0 6px; font-weight: 600; }
+
+.field { display: grid; grid-template-columns: 220px 1fr; gap: 10px; align-items: center; margin: 8px 0; }
+.field > label { color: var(--fg-muted); }
+.field .help { grid-column: 2; font-size: 11.5px; color: var(--fg-muted); margin-top: -4px; }
+@media (max-width: 620px) { .field { grid-template-columns: 1fr; } .field .help { grid-column: 1; } }

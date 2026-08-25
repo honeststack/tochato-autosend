@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tochato Auto-Message</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { width: 340px; max-height: 560px; overflow-y: auto; padding: 12px; }
+    .counter { font-variant-numeric: tabular-nums; }
+    .saved { color: var(--ok); opacity: 0; transition: opacity 160ms ease; }
+    .saved[data-on="1"] { opacity: 1; }
+    details > summary { cursor: pointer; color: var(--fg-muted); }
+    .msg-row { display: flex; gap: 6px; align-items: flex-start; }
+    .msg-row textarea { min-height: 46px; }
+    footer { border-top: 1px solid var(--border); padding-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="stack">
+
+    <div class="row between">
+      <h1 data-i18n="extName">Tochato Auto-Message</h1>
+      <div class="row small">
+        <span class="dot" id="statusDot" aria-hidden="true"></span>
+        <span id="statusText" class="muted">Loading…</span>
+      </div>
+    </div>
+
+    <div id="errorBanner" class="banner" hidden>
+      <div class="row between">
+        <strong id="errorText">Auto-send was disabled after repeated failures.</strong>
+      </div>
+      <div class="row small" style="margin-top:6px">
+        <button id="recheckBtn" data-i18n="recheckSelectors">Re-check selectors</button>
+        <button id="dismissErrorBtn" data-i18n="dismiss">Dismiss</button>
+      </div>
+    </div>
+
+    <div id="offTargetBanner" class="banner info small" hidden>
+      <div id="offTargetText">This tab is not a Tochato page. You can still edit your message; sending is disabled here.</div>
+      <div class="row" style="margin-top:6px">
+        <button id="offTargetAction" hidden></button>
+      </div>
+    </div>
+
+    <div class="row between">
+      <label for="enabledToggle" class="grow"><strong data-i18n="autoSend">Auto-send</strong></label>
+      <span id="enabledLabel" class="muted small">Off</span>
+      <button id="enabledToggle" class="switch" role="switch" aria-checked="false"
+              aria-labelledby="enabledLabel" title="Toggle auto-send"></button>
+    </div>
+
+    <div>
+      <div class="row between small muted">
+        <label for="bodyText" data-i18n="messageBody">Message</label>
+        <span><span id="charCount" class="counter">0</span> · <span id="savedFlag" class="saved">Saved ✓</span></span>
+      </div>
+      <textarea id="bodyText" rows="5" maxlength="4000" spellcheck="true"
+                placeholder="Type the message to auto-send…"
+                aria-describedby="bodyHelp"></textarea>
+      <div id="bodyHelp" class="small muted" data-i18n="messageHelp">
+        Sent once per conversation, after a countdown you can cancel.
+      </div>
+    </div>
+
+    <div class="row">
+      <label for="triggerMode" class="grow small muted" data-i18n="triggerShort">Send when</label>
+      <select id="triggerMode" aria-describedby="bodyHelp">
+        <option value="both">I click the box, or a chat starts</option>
+        <option value="focus">I click the chat box</option>
+        <option value="conversation">A new chat starts</option>
+      </select>
+    </div>
+
+    <details id="messagesDisclosure">
+      <summary data-i18n="messagesSummary">Messages &amp; rotation</summary>
+      <div class="stack" style="margin-top:8px">
+        <div class="row">
+          <label for="strategy" class="grow small muted" data-i18n="strategy">Pick</label>
+          <select id="strategy">
+            <option value="fixed">Fixed</option>
+            <option value="sequential">Sequential</option>
+            <option value="random">Random</option>
+          </select>
+        </div>
+        <div id="messageList" class="stack"></div>
+        <button id="addMessageBtn" class="small" data-i18n="addMessage">+ Add message</button>
+      </div>
+    </details>
+
+    <button id="manualSendBtn" class="primary" data-i18n="insertAndSend">Insert &amp; send now</button>
+
+    <div class="row between small">
+      <span id="lastAction" class="muted grow">No activity yet.</span>
+      <span id="usage" class="muted"></span>
+    </div>
+
+    <details id="logDisclosure">
+      <summary data-i18n="viewLog">View log</summary>
+      <div class="stack" style="margin-top:8px">
+        <div id="log" class="log" aria-live="off"></div>
+        <button id="clearLogBtn" class="small" data-i18n="clearLog">Clear log</button>
+      </div>
+    </details>
+
+    <footer class="row between small muted">
+      <a href="#" id="optionsLink" data-i18n="settings">Settings</a>
+      <span id="version"></span>
+    </footer>
+    <p class="small muted" style="margin:0" data-i18n="responsibleUse">
+      For personal use — follow Tochato's rules and don't message people who don't want it.
+    </p>
+  </div>
+
+  <script src="lib/env.js"></script>
+  <script src="lib/messaging.js"></script>
+  <script src="lib/storage.js"></script>
+  <script src="lib/selectors.js"></script>
+  <script src="lib/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
